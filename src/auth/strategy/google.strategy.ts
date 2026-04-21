@@ -2,10 +2,24 @@ import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-google-oauth20';
 import { ConfigService } from '@nestjs/config';
 import { Injectable } from '@nestjs/common';
+import { User } from '../../users/User';
+import { UsersService } from '../../users/users.service';
+
+interface GoogleProfile {
+  name: {
+    givenName: string;
+    familyName: string;
+  };
+  emails: [{ value: string }];
+  photos: [{ value: string }];
+}
 
 @Injectable()
 export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
-  constructor(private readonly configService: ConfigService) {
+  constructor(
+    private readonly configService: ConfigService,
+    private readonly userService: UsersService,
+  ) {
     super({
       clientID: configService.get<string>('auth.google.clientID')!,
       clientSecret: configService.get<string>('auth.google.clientSecret')!,
@@ -14,14 +28,34 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
     });
   }
 
-  async validate(accessToken: string, refreshToken: string, profile) {
+  async validate(
+    _accessToken: string,
+    _refreshToken: string,
+    profile: GoogleProfile,
+  ) {
     const { name, emails, photos } = profile;
 
-    console.log({ profile, accessToken, refreshToken });
-    return {
+    const userGoogle = {
       email: emails[0].value,
       name: `${name.givenName} ${name.familyName}`,
       picture: photos[0].value,
     };
+
+    const user = await this.userService.findByEmail(userGoogle.email);
+
+    if (!user) {
+      await this.userService.create(
+        new User({
+          email: userGoogle.email,
+          name: userGoogle.name,
+          profilePicture: userGoogle.picture,
+          isAdmin: false,
+          features: [],
+          id: '',
+        }),
+      );
+    }
+
+    return userGoogle;
   }
 }
