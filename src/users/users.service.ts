@@ -4,13 +4,13 @@ import { User } from './User';
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly userRepository: UsersRepository) {}
+  constructor(private readonly usersRepository: UsersRepository) {}
 
   async findByEmail(email: string): Promise<User | null> {
-    return await this.userRepository.findByEmail(email);
+    return await this.usersRepository.findByEmail(email);
   }
 
   async create(user: User): Promise<User> {
-    return await this.userRepository.create(user);
+    return await this.usersRepository.create(user);
   }
 }
