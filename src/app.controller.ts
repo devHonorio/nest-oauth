@@ -1,7 +1,7 @@
 import { Controller, Get, Req, UseGuards } from '@nestjs/common';
 import { AppService } from './app.service';
 import { type Request } from 'express';
-import { GoogleAuthGuard } from './auth/strategy/google.guard';
+import { GoogleAuthGuard } from './auth/strategy/google/google.guard';
 
 @Controller()
 export class AppController {

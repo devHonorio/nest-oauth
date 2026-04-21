@@ -2,8 +2,8 @@ import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-google-oauth20';
 import { ConfigService } from '@nestjs/config';
 import { Injectable } from '@nestjs/common';
-import { User } from '../../users/User';
-import { UsersService } from '../../users/users.service';
+import { UsersService } from '../../../users/users.service';
+import { User } from '../../../users/User';
 
 interface GoogleProfile {
   name: {
@@ -44,7 +44,7 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
     const user = await this.userService.findByEmail(userGoogle.email);
 
     if (!user) {
-      await this.userService.create(
+      const user = await this.userService.create(
         new User({
           email: userGoogle.email,
           name: userGoogle.name,
@@ -54,8 +54,10 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
           id: '',
         }),
       );
+
+      return user;
     }
 
-    return userGoogle;
+    return user;
   }
 }
