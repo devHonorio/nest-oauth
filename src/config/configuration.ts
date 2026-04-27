@@ -10,4 +10,5 @@ export default () => ({
     },
   },
   jwt: { secret: process.env.JWT_SECRET },
+  database: { url: process.env.DATABASE_URL },
 });
