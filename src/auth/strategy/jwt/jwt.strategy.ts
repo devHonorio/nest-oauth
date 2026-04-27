@@ -19,7 +19,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     name: string;
     features: User['features'];
   }) {
-    console.log({ payload });
     const { features, name, sub } = payload;
 
     return { id: sub, name, features };
