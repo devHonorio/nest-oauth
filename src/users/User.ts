@@ -1,10 +1,11 @@
+import { Features } from '../generated/prisma/enums';
+
 interface UserProps {
   id: string;
   name: string;
   email: string;
-  isAdmin: boolean;
-  profilePicture?: string;
-  features: [];
+  profilePicture: string | null;
+  features: Features[];
 }
 
 export class User {
@@ -26,15 +27,11 @@ export class User {
     return this.props.email;
   }
 
-  get isAdmin(): boolean {
-    return this.props.isAdmin;
-  }
-
-  get profilePicture(): string | undefined {
+  get profilePicture() {
     return this.props.profilePicture;
   }
 
-  get features(): [] {
+  get features() {
     return this.props.features;
   }
 }

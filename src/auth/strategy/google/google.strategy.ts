@@ -44,16 +44,12 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
     const user = await this.userService.findByEmail(userGoogle.email);
 
     if (!user) {
-      const user = await this.userService.create(
-        new User({
-          email: userGoogle.email,
-          name: userGoogle.name,
-          profilePicture: userGoogle.picture,
-          isAdmin: false,
-          features: [],
-          id: '',
-        }),
-      );
+      const user = await this.userService.create({
+        email: userGoogle.email,
+        name: userGoogle.name,
+        profilePicture: userGoogle.picture,
+        features: [],
+      });
 
       return user;
     }
